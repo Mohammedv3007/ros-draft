@@ -1,0 +1,114 @@
+/* ROS Draft — Design Tokens
+   Dark, broadcast-style, sport-focused. */
+
+:root {
+  /* Surfaces (near-black, subtly cool) */
+  --bg-0: #07090D;    /* app base */
+  --bg-1: #0B0E14;    /* panel */
+  --bg-2: #11151D;    /* elevated */
+  --bg-3: #171C27;    /* deepest card */
+  --line: rgba(255,255,255,0.06);
+  --line-strong: rgba(255,255,255,0.12);
+  --overlay: rgba(7,9,13,0.72);
+
+  /* Foreground */
+  --fg-0: #F3F5F8;    /* primary text */
+  --fg-1: #C9CED8;    /* secondary */
+  --fg-2: #8A93A3;    /* tertiary */
+  --fg-3: #5B6372;    /* disabled */
+
+  /* Primary accent — mint/teal */
+  --accent: #00E0A4;
+  --accent-hi: #4DFFCC;
+  --accent-dim: #0AA27A;
+  --accent-glow: rgba(0, 224, 164, 0.28);
+  --accent-wash: rgba(0, 224, 164, 0.08);
+
+  /* Icon round — champagne/cream */
+  --icon: #F0E6C8;
+  --icon-hi: #FFF4D0;
+  --icon-dim: #B8A66A;
+  --icon-glow: rgba(240, 230, 200, 0.22);
+  --icon-wash: rgba(240, 230, 200, 0.08);
+
+  /* Timer states */
+  --calm: #00E0A4;
+  --warn: #FFB547;
+  --danger: #FF4D5E;
+
+  /* Team colors (5 clubs) */
+  --t-1: #FF5A5F;   /* Red */
+  --t-2: #3B82F6;   /* Blue */
+  --t-3: #A78BFA;   /* Violet */
+  --t-4: #F59E0B;   /* Amber */
+  --t-5: #10B981;   /* Emerald */
+
+  /* Type */
+  --ff-display: 'Space Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ff-body: 'Space Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ff-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Radii */
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+
+  /* Shadows */
+  --shadow-1: 0 1px 0 rgba(255,255,255,0.03) inset, 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-2: 0 8px 24px rgba(0,0,0,0.4), 0 1px 0 rgba(255,255,255,0.04) inset;
+  --shadow-glow: 0 0 0 1px var(--accent), 0 0 32px var(--accent-glow);
+  --shadow-icon-glow: 0 0 0 1px var(--icon), 0 0 32px var(--icon-glow);
+
+  /* Spacing scale (4pt base) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 20px;
+  --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-12: 48px; --s-16: 64px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg-0); color: var(--fg-0); font-family: var(--ff-body); -webkit-font-smoothing: antialiased; }
+
+/* Monospace numerics */
+.mono, .num { font-family: var(--ff-mono); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+
+/* Caps label */
+.eyebrow { font-family: var(--ff-mono); font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--fg-2); }
+
+/* Base button reset */
+button { font-family: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; }
+
+/* Scrollbars */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.16); }
+
+/* Field grain — very subtle noise for broadcast feel */
+.grain::before {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
+  background-size: 3px 3px; opacity: .6; mix-blend-mode: overlay;
+}
+
+/* Glow pulse for live/urgent states */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 var(--accent-glow), 0 0 0 1px var(--accent); }
+  50%      { box-shadow: 0 0 0 12px transparent, 0 0 0 1px var(--accent); }
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%      { opacity: .55; transform: scale(.85); }
+}
+@keyframes danger-blink {
+  0%, 100% { color: var(--danger); }
+  50%      { color: #FFB0B5; }
+}
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes sheen {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}

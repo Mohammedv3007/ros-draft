@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>ROS Draft — Captain</title>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="tokens.css"/>
+<style>
+  html, body, #root { height: 100%; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script src="data.js"></script>
+<script type="text/babel" src="components.jsx"></script>
+<script type="text/babel" src="screens/captain.jsx"></script>
+
+<script type="text/babel">
+const { useState, useEffect } = React;
+
+const TWEAK_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "timerSeconds": 60,
+  "rosterSize": 10
+}/*EDITMODE-END*/;
+
+function App() {
+  const [tweaks, setTweaks] = useState(TWEAK_DEFAULTS);
+  const [showTweaks, setShowTweaks] = useState(false);
+
+  useEffect(() => {
+    const onMsg = (e) => {
+      const d = e.data || {};
+      if (d.type === '__activate_edit_mode') setShowTweaks(true);
+      if (d.type === '__deactivate_edit_mode') setShowTweaks(false);
+    };
+    window.addEventListener('message', onMsg);
+    window.parent.postMessage({ type: '__edit_mode_available' }, '*');
+    return () => window.removeEventListener('message', onMsg);
+  }, []);
+
+  const update = (k, v) => {
+    const next = { ...tweaks, [k]: v };
+    setTweaks(next);
+    window.parent.postMessage({ type: '__edit_mode_set_keys', edits: { [k]: v } }, '*');
+  };
+
+  return (
+    <>
+      <CaptainScreen
+        timerSeconds={tweaks.timerSeconds}
+        rosterSize={tweaks.rosterSize}
+      />
+      {showTweaks && (
+        <div style={{
+          position: 'fixed', bottom: 20, right: 20, zIndex: 100,
+          width: 260, padding: 16, background: 'var(--bg-1)',
+          border: '1px solid var(--accent)', borderRadius: 'var(--r-lg)',
+          boxShadow: '0 12px 40px rgba(0,0,0,0.5), 0 0 0 1px var(--accent)',
+          fontFamily: 'var(--ff-body)', color: 'var(--fg-0)',
+        }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14 }}>
+            <div style={{ fontFamily: 'var(--ff-display)', fontWeight: 700, fontSize: 14, letterSpacing: '-0.01em' }}>Tweaks</div>
+            <LiveDot color="var(--accent)" size={7}/>
+          </div>
+
+          <TweakRow label="Pick timer" value={`${tweaks.timerSeconds}s`}>
+            <input type="range" min="15" max="180" step="5" value={tweaks.timerSeconds}
+              onChange={e => update('timerSeconds', +e.target.value)}
+              style={{ width: '100%', accentColor: 'var(--accent)' }}/>
+          </TweakRow>
+
+          <TweakRow label="Roster size" value={`${tweaks.rosterSize} slots`}>
+            <input type="range" min="5" max="15" step="1" value={tweaks.rosterSize}
+              onChange={e => update('rosterSize', +e.target.value)}
+              style={{ width: '100%', accentColor: 'var(--accent)' }}/>
+          </TweakRow>
+        </div>
+      )}
+    </>
+  );
+}
+
+function TweakRow({ label, value, children }) {
+  return (
+    <div style={{ marginBottom: 12 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
+        <span style={{ fontFamily: 'var(--ff-mono)', fontSize: 10.5, letterSpacing: '0.12em', textTransform: 'uppercase', color: 'var(--fg-2)' }}>{label}</span>
+        <span className="mono" style={{ fontSize: 11, color: 'var(--accent)', fontWeight: 700 }}>{value}</span>
+      </div>
+      {children}
+    </div>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

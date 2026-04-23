@@ -1,0 +1,101 @@
+/* ROS Draft — Design Tokens */
+
+:root {
+  --bg-0: #07090D;
+  --bg-1: #0B0E14;
+  --bg-2: #11151D;
+  --bg-3: #171C27;
+  --line: rgba(255,255,255,0.06);
+  --line-strong: rgba(255,255,255,0.12);
+  --overlay: rgba(7,9,13,0.72);
+
+  --fg-0: #F3F5F8;
+  --fg-1: #C9CED8;
+  --fg-2: #8A93A3;
+  --fg-3: #5B6372;
+
+  --accent: #00E0A4;
+  --accent-hi: #4DFFCC;
+  --accent-dim: #0AA27A;
+  --accent-glow: rgba(0, 224, 164, 0.28);
+  --accent-wash: rgba(0, 224, 164, 0.08);
+
+  --icon: #F0E6C8;
+  --icon-hi: #FFF4D0;
+  --icon-dim: #B8A66A;
+  --icon-glow: rgba(240, 230, 200, 0.22);
+  --icon-wash: rgba(240, 230, 200, 0.08);
+
+  --calm: #00E0A4;
+  --warn: #FFB547;
+  --danger: #FF4D5E;
+
+  --ff-display: 'Space Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ff-body: 'Space Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ff-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --r-xs: 4px;
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+  --r-xl: 20px;
+
+  --shadow-1: 0 1px 0 rgba(255,255,255,0.03) inset, 0 1px 2px rgba(0,0,0,0.4);
+  --shadow-2: 0 8px 24px rgba(0,0,0,0.4), 0 1px 0 rgba(255,255,255,0.04) inset;
+  --shadow-glow: 0 0 0 1px var(--accent), 0 0 32px var(--accent-glow);
+  --shadow-icon-glow: 0 0 0 1px var(--icon), 0 0 32px var(--icon-glow);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, #root {
+  margin: 0; padding: 0;
+  width: 100%; height: 100%;
+  background: var(--bg-0);
+  color: var(--fg-0);
+  font-family: var(--ff-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono, .num {
+  font-family: var(--ff-mono);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.eyebrow {
+  font-family: var(--ff-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fg-2);
+}
+
+button { font-family: inherit; color: inherit; background: none; border: none; padding: 0; cursor: pointer; }
+
+input, select, textarea { font-family: inherit; }
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px var(--accent-glow); }
+  50%       { box-shadow: 0 0 40px var(--accent-glow), 0 0 60px var(--accent-glow); }
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+@keyframes roulette-flash {
+  0%   { border-color: var(--accent); box-shadow: 0 0 20px var(--accent-glow); }
+  100% { border-color: transparent; box-shadow: none; }
+}
